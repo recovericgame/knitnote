@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>공장노트</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:#F2F3F5;color:#1A1A1A;font-size:16px;line-height:1.5;
+}
+:root{
+  --navy:#1E3556; --navy-d:#16283F; --navy-l:#EDF2F8; --navy-b:#C6D6EA;
+  --line:#DDE0E4; --line2:#B9BEC5; --sub:#5A6270;
+}
+input,select,button,textarea{font-family:inherit;font-size:16px;color:#1A1A1A}
+input,select{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:13px 10px;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--navy)}
+button{cursor:pointer;border:none;background:none;padding:0}
+.wrap{max-width:520px;margin:0 auto;min-height:100vh;background:#fff}
+.pc .wrap{max-width:900px}
+
+/* 공통 */
+.hd{padding:18px 20px 14px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+.bar{display:flex;gap:4px;margin-bottom:12px}
+.bar i{height:3px;flex:1;background:var(--line);border-radius:2px}
+.bar i.on{background:var(--navy)}
+.h1{font-size:23px;font-weight:600;margin:0}
+.h1s{font-size:15px;color:var(--sub);margin:5px 0 0}
+.body{padding:18px;background:#F7F8F9;min-height:calc(100vh - 190px)}
+.lab{font-size:15px;color:#1A1A1A;margin:0 0 7px;display:block}
+.fld{margin-bottom:16px}
+.hint{font-size:14px;color:var(--sub);margin:7px 0 0}
+.foot{display:flex;gap:10px;padding:14px 18px 22px;background:#F7F8F9;border-top:1px solid var(--line)}
+.btn{flex:1;text-align:center;padding:17px;border-radius:12px;font-size:17px;background:#fff;border:1px solid var(--line2)}
+.btn.p{flex:2;background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.w{flex:1}
+.big{width:100%;text-align:center;padding:17px;border-radius:12px;font-size:17px;background:var(--navy);color:#fff}
+.two{display:flex;gap:8px}
+.two .sel{flex:1;text-align:center;padding:13px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-size:16px}
+.two .sel.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:15px;padding:9px 15px;border-radius:20px;border:1px solid var(--line2);background:#fff}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
+.mini{font-size:14px;color:var(--sub)}
+
+/* 기계 */
+.mc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.mc-h{background:var(--navy);padding:14px 17px;display:flex;justify-content:space-between;align-items:center}
+.mc-h b{font-size:19px;color:#fff;font-weight:600}
+.mc-h span{font-size:15px;color:#A8BED9}
+.mc-b{padding:17px}
+.gm-w{background:var(--navy-l);padding:17px;border-top:1px solid var(--line)}
+.gm-w>p{margin:0 0 13px;font-size:17px;font-weight:600;color:var(--navy-d)}
+.gm{background:#fff;border:1px solid var(--navy-b);border-radius:12px;overflow:hidden;margin-bottom:11px}
+.gm-t{background:#DDE6F1;padding:9px 14px;display:flex;justify-content:space-between;align-items:center}
+.gm-t b{font-size:14px;color:var(--navy-d);font-weight:600}
+.gm-t button{font-size:14px;color:#8A3A3A}
+.gm-b{padding:14px}
+.gz{border:1px solid var(--navy)!important;background:var(--navy-l)!important;color:var(--navy-d)!important;font-weight:600;width:100px!important}
+.addln{text-align:center;font-size:16px;color:var(--navy);padding:14px;border:1px dashed var(--navy);border-radius:10px;background:#fff;width:100%}
+.fold{padding:14px 17px;border-top:1px solid var(--line);background:#F7F8F9;cursor:pointer}
+.fold b{display:block;font-size:16px;font-weight:500;margin-bottom:4px}
+.fold span{font-size:14px;color:var(--sub)}
+.addsub{padding:15px 17px;border-top:1px solid var(--line);font-size:16px;color:var(--navy);width:100%;text-align:left;background:#fff}
+
+/* 사진 */
+.ph1{width:100%;height:170px;border-radius:12px;border:1px dashed var(--line2);background:#F7F8F9;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--sub);overflow:hidden}
+.ph1 img{width:100%;height:100%;object-fit:cover}
+.ph4{display:flex;gap:7px;margin-top:9px}
+.ph4>div{flex:1;height:74px;border-radius:10px;border:1px dashed var(--line2);background:#F7F8F9;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--sub);overflow:hidden}
+.ph4 img{width:100%;height:100%;object-fit:cover}
+
+/* 서명 */
+#sig{width:100%;height:150px;background:#fff;border:1px dashed var(--navy);border-radius:10px;display:block;touch-action:none}
+.agree{background:var(--navy-l);border:1px solid var(--navy-b);border-radius:12px;padding:18px}
+.agree p{margin:0 0 14px;font-size:15px;color:var(--navy-d);line-height:1.8}
+
+/* 완성 */
+.done-h{background:var(--navy);padding:26px 20px;color:#fff}
+.done-h p{margin:0}
+.colors{display:flex;gap:9px;margin-top:10px}
+.colors i{width:34px;height:34px;border-radius:8px;display:block;cursor:pointer;border:2px solid transparent}
+.colors i.on{border-color:#1A1A1A}
+
+/* 목록 */
+.li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin-bottom:10px;cursor:pointer}
+.li b{font-size:18px;font-weight:600;display:block;margin-bottom:4px}
+.li span{font-size:14px;color:var(--sub);display:block}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:#fff}
+.tabs button{flex:1;padding:15px;font-size:16px;color:var(--sub);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--navy);border-bottom-color:var(--navy);font-weight:600}
+
+/* 안내 */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1A1A1A;color:#fff;padding:14px 22px;border-radius:24px;font-size:15px;z-index:999;max-width:90%;text-align:center}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:900;display:flex;align-items:center;justify-content:center;padding:24px}
+.dlg{background:#fff;border-radius:16px;padding:24px;max-width:380px;width:100%}
+.dlg p{margin:0 0 20px;font-size:17px;line-height:1.6}
+.off{background:#7A3323;color:#fff;text-align:center;padding:9px;font-size:14px}
+.hidden{display:none!important}
+
+/* 홈페이지 미리보기 */
+.hp{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.hp-t{padding:26px 22px}
+.hp-t .r{font-size:12px;letter-spacing:3px;opacity:.75;margin:0 0 10px}
+.hp-t .n{font-size:28px;font-weight:600;margin:0 0 5px;line-height:1.2}
+.hp-t .c{font-size:15px;opacity:.85;margin:0}
+.hp-st{display:flex;gap:22px;border-top:1px solid rgba(255,255,255,.25);padding-top:16px;margin-top:20px}
+.hp-st div p:first-child{font-size:21px;font-weight:600;margin:0}
+.hp-st div p:last-child{font-size:12px;opacity:.75;margin:2px 0 0}
+.hp-b{padding:20px 22px}
+.hp-s{font-size:13px;font-weight:600;letter-spacing:1px;margin:0 0 13px}
+.eq{border:1px solid var(--line);border-radius:10px;padding:14px 15px;margin-bottom:9px}
+.eq b{font-size:17px;font-weight:600;display:block;margin-bottom:3px}
+.eq .d{font-size:14px;margin:0 0 10px}
+.eq .g{border-top:1px solid var(--line);padding-top:9px;font-size:14px;line-height:1.9}
+.eq .g div{display:flex;justify-content:space-between}
+.kv{font-size:15px;line-height:2.1}
+.kv div{display:flex;justify-content:space-between}
+.kv span{color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, getDoc, getDocs, query, orderBy, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getStorage, ref as sref, uploadString, getDownloadURL }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCwl5ZBa24NfxQCReGBWSlwU46fpOJS0AM",
+  authDomain: "knitnote-57fbb.firebaseapp.com",
+  projectId: "knitnote-57fbb",
+  storageBucket: "knitnote-57fbb.firebasestorage.app",
+  messagingSenderId: "747207264516",
+  appId: "1:747207264516:web:1bb1ce8520b25cdf97e851"
+};
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp);
+const db = getFirestore(fbApp);
+const storage = getStorage(fbApp);
+
+/* ───────────── 공통 도구 ───────────── */
+function todayYMD(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+}
+function todayKor(){
+  const d = new Date();
+  return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';
+}
+function deep(o){ return JSON.parse(JSON.stringify(o)); }
+function comma(v){
+  if(v===''||v===null||v===undefined) return '';
+  const n = String(v).replace(/[^0-9]/g,'');
+  if(n==='') return '';
+  return Number(n).toLocaleString('ko-KR');
+}
+function num(v){
+  if(v===''||v===null||v===undefined) return 0;
+  return Number(String(v).replace(/[^0-9.]/g,'')) || 0;
+}
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function toast(msg){
+  const old = document.querySelector('.toast');
+  if(old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 2600);
+}
+function ask(msg, okText, onOk){
+  const m = document.createElement('div');
+  m.className = 'mask';
+  m.innerHTML =
+    '<div class="dlg"><p>'+esc(msg)+'</p><div class="two">'+
+    '<div class="sel" data-no>그만두기</div>'+
+    '<div class="sel on" data-yes>'+esc(okText)+'</div></div></div>';
+  document.body.appendChild(m);
+  m.querySelector('[data-no]').onclick = ()=>m.remove();
+  m.querySelector('[data-yes]').onclick = ()=>{ m.remove(); onOk(); };
+}
+
+/* 게이지 = 침수 ÷ 인치 ÷ 3.14 */
+function calcGauge(chim, inch){
+  const c = num(chim), i = num(inch);
+  if(!c || !i) return null;
+  const raw = c / i / 3.14;
+  return { raw: Math.trunc(raw*100)/100, g: Math.round(raw) };
+}
+function gaugeLine(chim, inch){
+  const r = calcGauge(chim, inch);
+  if(!r) return '';
+  return comma(chim)+'침 ÷ '+num(inch)+'인치 ÷ 3.14 = '+r.raw.toFixed(2)+' ≒ '+r.g+'G';
+}
+function staffRange(n){
+  const v = num(n);
+  if(!v) return '';
+  return Math.max(1, v-1)+'~'+(v+3)+'명';
+}
+function yearsFrom(y){
+  const v = num(y);
+  if(!v) return '';
+  return Math.max(1, new Date().getFullYear() - v) + '년째';
+}
+function slugify(name){
+  return String(name||'').replace(/\s+/g,'').replace(/[^가-힣a-zA-Z0-9]/g,'') || ('gj'+Date.now());
+}
+
+const COLORS = [
+  {bg:'#1E3556', d:'#16283F', l:'#EDF2F8', s:'#9DB4D4'},
+  {bg:'#2C2C2A', d:'#1A1A19', l:'#F1EFE8', s:'#B4B2A9'},
+  {bg:'#1B4332', d:'#0F2A20', l:'#E7F0EA', s:'#9DBCAB'},
+  {bg:'#4A2C1B', d:'#2E1B10', l:'#F3EBE5', s:'#C4A791'},
+  {bg:'#7A3323', d:'#4E2016', l:'#F7EBE7', s:'#D9A99D'},
+  {bg:'#37474F', d:'#223036', l:'#ECEFF1', s:'#A8B6BD'}
+];
+const BASE_TYPES = ['싱글','쭈리','미니쭈리','후라이스','리프','양면','싱글자카드','양면자카드'];
+const BASE_YARNS = ['방적사','포리에스터','스판물'];
+
+/* ───────────── 상태 ───────────── */
+const S = {
+  view: 'login',      // login | list | edit | done
+  step: 1,
+  user: null,
+  list: [],
+  types: BASE_TYPES.slice(),
+  yarns: BASE_YARNS.slice(),
+  f: null,            // 편집 중인 공장
+  openMc: 0,          // 펼쳐진 기계 index
+  openIn: 0,          // 펼쳐진 인치 index
+  busy: false,
+  online: navigator.onLine
+};
+
+function blank(){
+  return {
+    id: 'f'+Date.now(),
+    name:'', ceo:'', phone:'',
+    addr:'', addrDetail:'', region:'',
+    openYear:'', staff:'', owned:'',
+    machines: [],
+    dyed:'', develop:'',
+    yarns: [],
+    moqSpun:'', moqPoly:'',
+    smallOk:false, smallMoq:'',
+    sampleOk:false,
+    bizNo:'', bizPhoto:'',
+    photoMain:'', photoSubs:['','','',''],
+    sign:'', signName:'', signDate:'',
+    color:0, slug:'',
+    lastCheck: todayYMD(),
+    deleted:false
+  };
+}
+function blankMachine(type){
+  return { type: type||'', inches:[ blankInch() ] };
+}
+function blankInch(){
+  return { inch:'', feeder:'', span:'', count:'', gamas:[ blankGama() ] };
+}
+function blankGama(){
+  return { chim:'', beol:'', gauge:'', gaugeManual:false };
+}
+
+/* ───────────── 임시 저장 (신호 끊겨도 남기) ───────────── */
+const DRAFT = 'gjnote_draft';
+const QUEUE = 'gjnote_queue';
+function saveDraft(){
+  try{ if(S.f) localStorage.setItem(DRAFT, JSON.stringify({f:S.f, step:S.step})); }catch(e){}
+}
+function loadDraft(){
+  try{
+    const raw = localStorage.getItem(DRAFT);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+function clearDraft(){ try{ localStorage.removeItem(DRAFT); }catch(e){} }
+function pushQueue(f){
+  try{
+    const q = JSON.parse(localStorage.getItem(QUEUE)||'[]');
+    const i = q.findIndex(x=>x.id===f.id);
+    if(i>=0) q[i]=f; else q.push(f);
+    localStorage.setItem(QUEUE, JSON.stringify(q));
+  }catch(e){}
+}
+async function flushQueue(){
+  let q = [];
+  try{ q = JSON.parse(localStorage.getItem(QUEUE)||'[]'); }catch(e){ return; }
+  if(!q.length) return;
+  const rest = [];
+  for(const f of q){
+    try{ await uploadAll(f); await putFactory(f, true); }
+    catch(e){ rest.push(f); }
+  }
+  try{ localStorage.setItem(QUEUE, JSON.stringify(rest)); }catch(e){}
+  if(q.length && !rest.length) toast('저장하지 못했던 '+q.length+'곳이 올라갔습니다');
+}
+
+/* ───────────── Firestore ───────────── */
+async function putFactory(f, quiet){
+  const d = deep(f);
+  d.slug = d.slug || slugify(d.name);
+  d.updatedAt = serverTimestamp();
+  if(!d.createdAtY) d.createdAtY = todayYMD();
+  await setDoc(doc(db,'factories',d.id), d, {merge:true});
+  if(!quiet) toast('저장했습니다');
+}
+async function loadList(){
+  try{
+    const snap = await getDocs(query(collection(db,'factories'), orderBy('name')));
+    S.list = [];
+    snap.forEach(s=>S.list.push(s.data()));
+  }catch(e){
+    try{
+      const snap = await getDocs(collection(db,'factories'));
+      S.list = [];
+      snap.forEach(s=>S.list.push(s.data()));
+    }catch(e2){ toast('목록을 불러오지 못했습니다'); }
+  }
+}
+async function loadTypes(){
+  try{
+    const s = await getDoc(doc(db,'settings','lists'));
+    if(s.exists()){
+      const d = s.data();
+      if(Array.isArray(d.types) && d.types.length) S.types = d.types;
+      if(Array.isArray(d.yarns) && d.yarns.length) S.yarns = d.yarns;
+    }
+  }catch(e){}
+}
+async function saveTypes(){
+  try{ await setDoc(doc(db,'settings','lists'), {types:S.types, yarns:S.yarns}, {merge:true}); }catch(e){}
+}
+
+/* ───────────── 사진 줄이기 ───────────── */
+function shrink(file, maxSide){
+  return new Promise((res, rej)=>{
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        const m = maxSide || 1200;
+        if(w>h && w>m){ h = Math.round(h*m/w); w = m; }
+        else if(h>=w && h>m){ w = Math.round(w*m/h); h = m; }
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        res(cv.toDataURL('image/jpeg', 0.75));
+      };
+      img.onerror = () => rej(new Error('사진을 읽지 못했습니다'));
+      img.src = fr.result;
+    };
+    fr.onerror = () => rej(new Error('사진을 읽지 못했습니다'));
+    fr.readAsDataURL(file);
+  });
+}
+function pickPhoto(cb){
+  const el = document.createElement('input');
+  el.type = 'file';
+  el.accept = 'image/*';
+  el.onchange = async () => {
+    const file = el.files && el.files[0];
+    if(!file) return;
+    try{
+      toast('사진을 줄이는 중입니다');
+      const dataUrl = await shrink(file, 1200);
+      cb(dataUrl);
+    }catch(e){ toast('사진을 넣지 못했습니다'); }
+  };
+  el.click();
+}
+async function uploadAll(f){
+  if(f.photoMain) f.photoMain = await uploadPhoto(f.photoMain, 'factories/'+f.id+'/main.jpg');
+  for(let i=0;i<(f.photoSubs||[]).length;i++){
+    if(f.photoSubs[i]) f.photoSubs[i] = await uploadPhoto(f.photoSubs[i], 'factories/'+f.id+'/sub'+i+'.jpg');
+  }
+  if(f.bizPhoto) f.bizPhoto = await uploadPhoto(f.bizPhoto, 'factories/'+f.id+'/biz.jpg');
+  if(f.sign) f.sign = await uploadPhoto(f.sign, 'factories/'+f.id+'/sign.png');
+  return f;
+}
+async function uploadPhoto(dataUrl, path){
+  if(!dataUrl || dataUrl.indexOf('data:')!==0) return dataUrl;
+  const r = sref(storage, path);
+  await uploadString(r, dataUrl, 'data_url');
+  return await getDownloadURL(r);
+}
+
+/* ───────────── 화면 ───────────── */
+const app = document.getElementById('app');
+
+function render(){
+  if(S.view==='login') return viewLogin();
+  if(S.view==='list')  return viewList();
+  if(S.view==='edit')  return viewEdit();
+  if(S.view==='done')  return viewDone();
+}
+
+/* 로그인 */
+function viewLogin(){
+  app.innerHTML =
+   '<div class="hd"><p class="h1">공장노트</p><p class="h1s">운영자만 들어옵니다</p></div>'+
+   '<div class="body">'+
+     '<div class="fld"><label class="lab">이메일</label><input id="le" type="email" autocomplete="off"></div>'+
+     '<div class="fld"><label class="lab">비밀번호</label><input id="lp" type="password" autocomplete="off"></div>'+
+     '<button class="big" id="lb">들어가기</button>'+
+     '<p class="hint" id="lm"></p>'+
+   '</div>';
+  document.getElementById('lb').onclick = async () => {
+    const e = document.getElementById('le').value.trim();
+    const p = document.getElementById('lp').value;
+    if(!e || !p){ document.getElementById('lm').textContent = '이메일과 비밀번호를 넣어 주십시오'; return; }
+    try{
+      await signInWithEmailAndPassword(auth, e, p);
+    }catch(err){
+      document.getElementById('lm').textContent = '들어가지 못했습니다. 이메일과 비밀번호를 다시 봐 주십시오';
+    }
+  };
+}
+
+/* 공장 목록 */
+let listFilter = '';
+let listTab = 'live';
+function viewList(){
+  const live = S.list.filter(f=>!f.deleted);
+  const gone = S.list.filter(f=>f.deleted);
+  const src  = listTab==='live' ? live : gone;
+  const kw   = listFilter.trim();
+  const rows = kw ? src.filter(f => (f.name||'').indexOf(kw)>=0 || (f.addr||'').indexOf(kw)>=0) : src;
+
+  app.innerHTML =
+   (S.online ? '' : '<div class="off">지금 인터넷이 안 됩니다. 적으신 것은 휴대폰에 남습니다</div>')+
+   '<div class="hd">'+
+     '<div style="display:flex;justify-content:space-between;align-items:center">'+
+       '<p class="h1">공장노트</p>'+
+       '<button id="out" style="font-size:15px;color:var(--sub)">나가기</button>'+
+     '</div>'+
+   '</div>'+
+   '<div class="tabs">'+
+     '<button data-t="live" class="'+(listTab==='live'?'on':'')+'">공장 '+live.length+'</button>'+
+     '<button data-t="gone" class="'+(listTab==='gone'?'on':'')+'">지운 것 '+gone.length+'</button>'+
+   '</div>'+
+   '<div class="body">'+
+     '<div class="fld"><input id="lf" placeholder="공장 이름이나 지역" value="'+esc(listFilter)+'" autocomplete="off"></div>'+
+     (listTab==='live' ? '<button class="big" id="new" style="margin-bottom:16px">＋ 공장 새로 적기</button>' : '')+
+     (rows.length ? rows.map(f =>
+        '<div class="li" data-id="'+esc(f.id)+'">'+
+          '<b>'+esc(f.name||'이름 없음')+'</b>'+
+          '<span>'+esc(f.region||f.addr||'')+(f.ceo?' · '+esc(f.ceo):'')+'</span>'+
+          '<span>기계 '+countMachines(f)+'대 · 최종 확인 '+esc(f.lastCheck||'')+'</span>'+
+        '</div>').join('')
+      : '<p class="hint">아직 없습니다</p>')+
+   '</div>';
+
+  document.getElementById('out').onclick = ()=>signOut(auth);
+  const lf = document.getElementById('lf');
+  lf.oninput = e => {
+    const pos = e.target.selectionStart;
+    listFilter = e.target.value;
+    viewList();
+    const n = document.getElementById('lf');
+    n.focus(); n.setSelectionRange(pos,pos);
+  };
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ listTab=b.dataset.t; viewList(); });
+  const nb = document.getElementById('new');
+  if(nb) nb.onclick = () => {
+    const d = loadDraft();
+    if(d && d.f && d.f.name){
+      ask('적다가 만 공장이 있습니다. ('+d.f.name+') 이어서 하시겠습니까?', '이어서 하기', ()=>{
+        S.f = d.f; S.step = d.step||1; S.view='edit'; render();
+      });
+      setTimeout(()=>{
+        const m = document.querySelector('.mask [data-no]');
+        if(m) m.onclick = () => {
+          document.querySelector('.mask').remove();
+          clearDraft(); S.f = blank(); S.step=1; S.view='edit'; render();
+        };
+      },0);
+      return;
+    }
+    S.f = blank(); S.step = 1; S.view='edit'; render();
+  };
+  app.querySelectorAll('.li').forEach(el=>{
+    el.onclick = () => {
+      const f = S.list.find(x=>x.id===el.dataset.id);
+      if(!f) return;
+      if(f.deleted){
+        ask(f.name+' 을(를) 되살릴까요?', '되살립니다', async ()=>{
+          const n = deep(f); n.deleted=false;
+          await putFactory(n); await loadList(); viewList();
+        });
+        return;
+      }
+      S.f = deep(f); S.step = 1; S.view='edit'; render();
+    };
+  });
+}
+function countMachines(f){
+  let n = 0;
+  (f.machines||[]).forEach(m => (m.inches||[]).forEach(i => n += num(i.count)));
+  return n;
+}
+
+/* ───────────── 입력 9장 ───────────── */
+const STEPS = 9;
+const TITLES = [
+  '', '공장 이름', '주소', '공장 이야기', '기계와 가마',
+  '가능한 작업', '최소 작업가능 수량', '사업자등록번호', '맞는지 봐 주십시오', '다 되었습니다'
+];
+
+function viewEdit(){
+  const s = S.step;
+  app.innerHTML =
+    (S.online ? '' : '<div class="off">지금 인터넷이 안 됩니다. 적으신 것은 휴대폰에 남습니다</div>')+
+    '<div class="hd">'+
+      '<div class="bar">'+ Array.from({length:STEPS},(_,i)=>'<i class="'+(i<s?'on':'')+'"></i>').join('') +'</div>'+
+      '<p class="h1">'+esc(TITLES[s])+'</p>'+
+      (s===8?'<p class="h1s">고칠 곳이 있으면 눌러 주십시오</p>':'')+
+    '</div>'+
+    '<div class="body" id="bd"></div>'+
+    (s===9?'':'<div class="foot">'+
+      '<button class="btn w" id="prev">'+(s===1?'그만두기':'뒤로')+'</button>'+
+      '<button class="btn p" id="next">'+(s===8?'홈페이지 만들기':'다음')+'</button>'+
+    '</div>');
+
+  const bd = document.getElementById('bd');
+  if(s===1) step1(bd);
+  if(s===2) step2(bd);
+  if(s===3) step3(bd);
+  if(s===4) step4(bd);
+  if(s===5) step5(bd);
+  if(s===6) step6(bd);
+  if(s===7) step7(bd);
+  if(s===8) step8(bd);
+  if(s===9) step9(bd);
+
+  const pv = document.getElementById('prev');
+  if(pv) pv.onclick = () => {
+    if(S.step===1){
+      ask('적으신 것이 사라집니다. 그만두시겠습니까?', '그만둡니다', ()=>{ clearDraft(); S.view='list'; render(); });
+      return;
+    }
+    S.step--; render();
+  };
+  const nx = document.getElementById('next');
+  if(nx) nx.onclick = async () => {
+    if(!checkStep()) return;
+    saveDraft();
+    if(S.step===8){ await finish(); return; }
+    S.step++; render();
+  };
+}
+
+function checkStep(){
+  const f = S.f;
+  if(S.step===1){
+    if(!f.name.trim()){ toast('공장 이름을 넣어 주십시오'); return false; }
+    if(!f.phone.trim()){ toast('전화번호를 넣어 주십시오'); return false; }
+  }
+  if(S.step===4){
+    if(!f.machines.length){ toast('기계를 하나라도 넣어 주십시오'); return false; }
+  }
+  if(S.step===8){
+    if(!f.sign){ toast('서명을 받아 주십시오'); return false; }
+  }
+  return true;
+}
+
+/* 1. 이름 */
+function step1(bd){
+  const f = S.f;
+  bd.innerHTML =
+    '<div class="fld"><label class="lab">공장 이름</label><input id="a1" value="'+esc(f.name)+'" autocomplete="off"></div>'+
+    '<div class="fld"><label class="lab">대표 성함</label><input id="a2" value="'+esc(f.ceo)+'" autocomplete="off"></div>'+
+    '<div class="fld"><label class="lab">전화번호</label><input id="a3" type="tel" value="'+esc(f.phone)+'" autocomplete="off"></div>';
+  bind('a1', v=>f.name=v);
+  bind('a2', v=>f.ceo=v);
+  bind('a3', v=>f.phone=v);
+}
+function bind(id, set){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.oninput = e => { set(e.target.value); saveDraft(); };
+}
+
+/* 2. 주소 */
+function step2(bd){
+  const f = S.f;
+  bd.innerHTML =
+    '<div class="fld"><label class="lab">주소</label><input id="b1" value="'+esc(f.addr)+'" placeholder="경기도 포천시 소흘읍" autocomplete="off"></div>'+
+    '<div class="fld"><label class="lab">나머지 주소</label><input id="b2" value="'+esc(f.addrDetail)+'" placeholder="OO로 123" autocomplete="off"></div>'+
+    '<div class="fld"><label class="lab">지역 (검색에 씁니다)</label><input id="b3" value="'+esc(f.region)+'" placeholder="포천" autocomplete="off"></div>'+
+    '<p class="hint">주소를 넣으면 지역이 저절로 채워집니다. 다르면 고치십시오</p>';
+  bind('b1', v=>{
+    f.addr=v;
+    const m = v.match(/([가-힣]+)(시|군)/);
+    if(m && !f.region){ f.region = m[1]; const r=document.getElementById('b3'); if(r) r.value=m[1]; }
+  });
+  bind('b2', v=>f.addrDetail=v);
+  bind('b3', v=>f.region=v);
+}
+
+/* 3. 공장 이야기 */
+function step3(bd){
+  const f = S.f;
+  bd.innerHTML =
+    '<div class="fld"><label class="lab">언제 시작하셨습니까</label>'+
+      '<input id="c1" type="tel" value="'+esc(f.openYear)+'" placeholder="1998" autocomplete="off">'+
+      '<p class="hint" id="c1h" style="color:var(--navy)">'+esc(f.openYear? f.openYear+'년부터 · '+yearsFrom(f.openYear):'')+'</p></div>'+
+    '<div class="fld"><label class="lab">직원</label>'+
+      '<input id="c2" type="tel" value="'+esc(f.staff)+'" placeholder="7" autocomplete="off">'+
+      '<p class="hint" id="c2h">'+esc(f.staff? '홈페이지에는 '+staffRange(f.staff)+'으로 나옵니다':'')+'</p></div>'+
+    '<div class="fld"><label class="lab">공장</label>'+
+      '<div class="two">'+
+        '<div class="sel '+(f.owned==='자가'?'on':'')+'" data-o="자가">자가</div>'+
+        '<div class="sel '+(f.owned==='월세'?'on':'')+'" data-o="월세">월세</div>'+
+      '</div>'+
+      '<p class="hint">자가만 홈페이지에 나옵니다. 월세는 나오지 않습니다</p></div>';
+  bind('c1', v=>{
+    f.openYear=v;
+    document.getElementById('c1h').textContent = v? v+'년부터 · '+yearsFrom(v) : '';
+  });
+  bind('c2', v=>{
+    f.staff=v;
+    document.getElementById('c2h').textContent = v? '홈페이지에는 '+staffRange(v)+'으로 나옵니다' : '';
+  });
+  bd.querySelectorAll('[data-o]').forEach(el=>el.onclick=()=>{
+    f.owned = f.owned===el.dataset.o ? '' : el.dataset.o;
+    saveDraft(); step3(bd);
+  });
+}
+
+/* 4. 기계와 가마 */
+function step4(bd){
+  const f = S.f;
+  let h = '';
+  f.machines.forEach((m, mi) => {
+    const open = mi===S.openMc;
+    h += '<div class="mc">'+
+      '<div class="mc-h" data-mc="'+mi+'"><b>'+esc(m.type||'기계')+'</b><span>'+(open?'접기':'펴기')+'</span></div>';
+    if(open){
+      m.inches.forEach((iv, ii) => {
+        const iopen = ii===S.openIn;
+        if(iopen){
+          h += '<div class="mc-b">'+
+            '<div class="row" style="margin-bottom:14px">'+
+              '<div><label class="lab">인치</label><input data-in="'+mi+'.'+ii+'.inch" type="tel" value="'+esc(iv.inch)+'" style="text-align:center" autocomplete="off"></div>'+
+              '<div><label class="lab">피더</label><input data-in="'+mi+'.'+ii+'.feeder" type="tel" value="'+esc(iv.feeder)+'" style="text-align:center" autocomplete="off"></div>'+
+              '<div><label class="lab">대수</label><input data-in="'+mi+'.'+ii+'.count" type="tel" value="'+esc(iv.count)+'" style="text-align:center" autocomplete="off"></div>'+
+            '</div>'+
+            '<label class="lab">스판</label>'+
+            '<div class="two" style="margin-bottom:4px">'+
+              '<div class="sel '+(iv.span==='Y'?'on':'')+'" data-sp="'+mi+'.'+ii+'.Y">됩니다</div>'+
+              '<div class="sel '+(iv.span==='N'?'on':'')+'" data-sp="'+mi+'.'+ii+'.N">안 됩니다</div>'+
+            '</div>'+
+          '</div>'+
+          '<div class="gm-w"><p>이 기계에 쓰는 가마</p>';
+          iv.gamas.forEach((g, gi) => {
+            const gl = gaugeLine(g.chim, iv.inch);
+            h += '<div class="gm">'+
+              '<div class="gm-t"><b>가마 '+(gi+1)+'</b>'+
+                (iv.gamas.length>1?'<button data-gdel="'+mi+'.'+ii+'.'+gi+'">지우기</button>':'')+
+              '</div>'+
+              '<div class="gm-b">'+
+                '<div class="row" style="margin-bottom:14px">'+
+                  '<div style="flex:3"><label class="lab">침수</label><input data-gm="'+mi+'.'+ii+'.'+gi+'.chim" type="tel" value="'+esc(comma(g.chim))+'" style="text-align:center" autocomplete="off"></div>'+
+                  '<div style="flex:2"><label class="lab">벌 수</label><input data-gm="'+mi+'.'+ii+'.'+gi+'.beol" type="tel" value="'+esc(g.beol)+'" style="text-align:center" autocomplete="off"></div>'+
+                '</div>'+
+                '<div style="border-top:1px solid var(--line);padding-top:14px">'+
+                  '<label class="lab">게이지</label>'+
+                  '<div style="display:flex;gap:10px;align-items:center">'+
+                    '<input class="gz" data-gz="'+mi+'.'+ii+'.'+gi+'" type="tel" value="'+esc(g.gauge)+'" style="text-align:center" autocomplete="off">'+
+                    '<b style="font-size:20px;color:var(--navy-d)">G</b>'+
+                  '</div>'+
+                  '<p class="hint">'+esc(gl)+'</p>'+
+                '</div>'+
+              '</div>'+
+            '</div>';
+          });
+          h += '<button class="addln" data-gadd="'+mi+'.'+ii+'">＋ 가마 추가</button></div>';
+        } else {
+          h += '<div class="fold" data-in-open="'+mi+'.'+ii+'">'+
+            '<b>'+esc(iv.inch||'?')+'인치 · '+esc(iv.feeder||'?')+'피더 · '+(iv.span==='Y'?'스판':'논스판')+' '+esc(iv.count||'?')+'대</b>'+
+            '<span>'+esc(gamaSummary(iv))+' · 펴기</span>'+
+          '</div>';
+        }
+      });
+      h += '<button class="addsub" data-iadd="'+mi+'">＋ '+esc(m.type||'기계')+' 추가</button>';
+      h += '<button class="addsub" data-mdel="'+mi+'" style="color:#8A3A3A">－ '+esc(m.type||'기계')+' 지우기</button>';
+    } else {
+      h += '<div class="fold"><span>'+esc(machineSummary(m))+'</span></div>';
+    }
+    h += '</div>';
+  });
+  h += '<button class="big" id="madd">＋ 기계 추가</button>';
+  bd.innerHTML = h;
+
+  bd.querySelectorAll('[data-mc]').forEach(el=>el.onclick=()=>{
+    const i = num(el.dataset.mc);
+    S.openMc = (S.openMc===i ? -1 : i); S.openIn = 0; step4(bd);
+  });
+  bd.querySelectorAll('[data-in-open]').forEach(el=>el.onclick=()=>{
+    const [mi,ii] = el.dataset.inOpen.split('.').map(Number);
+    S.openMc = mi; S.openIn = ii; step4(bd);
+  });
+  bd.querySelectorAll('[data-in]').forEach(el=>{
+    el.oninput = e => {
+      const [mi,ii,k] = el.dataset.in.split('.');
+      f.machines[mi].inches[ii][k] = e.target.value;
+      saveDraft();
+      if(k==='inch') refreshGauges(bd, mi, ii);
+    };
+  });
+  bd.querySelectorAll('[data-sp]').forEach(el=>el.onclick=()=>{
+    const [mi,ii,v] = el.dataset.sp.split('.');
+    f.machines[mi].inches[ii].span = v;
+    saveDraft(); step4(bd);
+  });
+  bd.querySelectorAll('[data-gm]').forEach(el=>{
+    el.oninput = e => {
+      const [mi,ii,gi,k] = el.dataset.gm.split('.');
+      const g = f.machines[mi].inches[ii].gamas[gi];
+      if(k==='chim'){
+        g.chim = num(e.target.value);
+        e.target.value = comma(g.chim);
+        e.target.setSelectionRange(e.target.value.length, e.target.value.length);
+        saveDraft();
+        refreshGauges(bd, mi, ii);
+        return;
+      }
+      g[k] = e.target.value;
+      saveDraft();
+    };
+  });
+  bd.querySelectorAll('[data-gz]').forEach(el=>{
+    el.oninput = e => {
+      const [mi,ii,gi] = el.dataset.gz.split('.');
+      const g = f.machines[mi].inches[ii].gamas[gi];
+      g.gauge = e.target.value;
+      g.gaugeManual = true;
+      saveDraft();
+    };
+  });
+  bd.querySelectorAll('[data-gadd]').forEach(el=>el.onclick=()=>{
+    const [mi,ii] = el.dataset.gadd.split('.');
+    f.machines[mi].inches[ii].gamas.push(blankGama());
+    saveDraft(); step4(bd);
+  });
+  bd.querySelectorAll('[data-gdel]').forEach(el=>el.onclick=(ev)=>{
+    ev.stopPropagation();
+    const [mi,ii,gi] = el.dataset.gdel.split('.');
+    ask('가마 '+(num(gi)+1)+' 을(를) 지울까요?', '지웁니다', ()=>{
+      f.machines[mi].inches[ii].gamas.splice(gi,1);
+      saveDraft(); step4(bd);
+    });
+  });
+  bd.querySelectorAll('[data-iadd]').forEach(el=>el.onclick=()=>{
+    const mi = num(el.dataset.iadd);
+    f.machines[mi].inches.push(blankInch());
+    S.openIn = f.machines[mi].inches.length-1;
+    saveDraft(); step4(bd);
+  });
+  bd.querySelectorAll('[data-mdel]').forEach(el=>el.onclick=()=>{
+    const mi = num(el.dataset.mdel);
+    const m = f.machines[mi];
+    ask(m.type+' 와 그 아래 가마가 모두 없어집니다. 지울까요?', '지웁니다', ()=>{
+      f.machines.splice(mi,1);
+      S.openMc = 0; S.openIn = 0;
+      saveDraft(); step4(bd);
+    });
+  });
+  document.getElementById('madd').onclick = () => pickType(bd);
+}
+/* 재렌더 없이 게이지 칸과 계산식만 갱신 (커서 튐 방지) */
+function refreshGauges(bd, mi, ii){
+  const iv = S.f.machines[mi].inches[ii];
+  iv.gamas.forEach((g, gi) => {
+    if(!g.gaugeManual){
+      const r = calcGauge(g.chim, iv.inch);
+      g.gauge = r ? r.g : '';
+      const el = bd.querySelector('[data-gz="'+mi+'.'+ii+'.'+gi+'"]');
+      if(el) el.value = g.gauge;
+    }
+    const box = bd.querySelector('[data-gz="'+mi+'.'+ii+'.'+gi+'"]');
+    if(box){
+      const hint = box.closest('div').parentElement.querySelector('.hint');
+      if(hint) hint.textContent = gaugeLine(g.chim, iv.inch);
+    }
+  });
+  saveDraft();
+}
+function gamaSummary(iv){
+  const g = (iv.gamas||[]).filter(x=>x.chim);
+  if(!g.length) return '가마 없음';
+  return '가마 ' + g.map(x=>comma(x.chim)+'침 '+(x.beol||'?')+'벌'+(x.gauge?' '+x.gauge+'G':'')).join(' · ');
+}
+function machineSummary(m){
+  const parts = (m.inches||[]).filter(i=>i.inch).map(i=>i.inch+'인치 '+(i.count||'?')+'대');
+  return parts.length ? parts.join(' · ') + ' · 펴기' : '펴기';
+}
+function pickType(bd){
+  const f = S.f;
+  const m = document.createElement('div');
+  m.className='mask';
+  m.innerHTML = '<div class="dlg"><p>어떤 기계입니까?</p>'+
+    '<div class="chips" style="margin-bottom:16px">'+
+      S.types.map(t=>'<button class="chip" data-t="'+esc(t)+'">'+esc(t)+'</button>').join('')+
+    '</div>'+
+    '<div class="fld"><input id="nt" placeholder="목록에 없으면 여기에 적으십시오" autocomplete="off"></div>'+
+    '<div class="two"><div class="sel" data-no>그만두기</div><div class="sel on" data-add>넣기</div></div>'+
+    '</div>';
+  document.body.appendChild(m);
+  m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
+    m.remove();
+    f.machines.push(blankMachine(b.dataset.t));
+    S.openMc = f.machines.length-1; S.openIn = 0;
+    saveDraft(); step4(bd);
+  });
+  m.querySelector('[data-no]').onclick = ()=>m.remove();
+  m.querySelector('[data-add]').onclick = async ()=>{
+    const v = m.querySelector('#nt').value.trim();
+    if(!v){ toast('기계 이름을 적어 주십시오'); return; }
+    m.remove();
+    if(S.types.indexOf(v)<0){ S.types.push(v); saveTypes(); }
+    f.machines.push(blankMachine(v));
+    S.openMc = f.machines.length-1; S.openIn = 0;
+    saveDraft(); step4(bd);
+  };
+}
+
+/* 5. 가능한 작업 */
+function step5(bd){
+  const f = S.f;
+  bd.innerHTML =
+    '<div class="fld"><label class="lab">선염사 작업</label>'+
+      '<div class="two">'+
+        '<div class="sel '+(f.dyed==='Y'?'on':'')+'" data-d="Y">됩니다</div>'+
+        '<div class="sel '+(f.dyed==='N'?'on':'')+'" data-d="N">안 됩니다</div>'+
+      '</div></div>'+
+    '<div class="fld"><label class="lab">조직 개발</label>'+
+      '<div class="two">'+
+        '<div class="sel '+(f.develop==='Y'?'on':'')+'" data-v="Y">됩니다</div>'+
+        '<div class="sel '+(f.develop==='N'?'on':'')+'" data-v="N">안 합니다</div>'+
+      '</div></div>'+
+    '<div class="fld"><label class="lab">취급 원사</label>'+
+      '<div class="chips">'+
+        S.yarns.map(y=>'<button class="chip '+(f.yarns.indexOf(y)>=0?'on':'')+'" data-y="'+esc(y)+'">'+esc(y)+'</button>').join('')+
+        '<button class="chip" id="yadd">＋ 추가</button>'+
+      '</div></div>';
+  bd.querySelectorAll('[data-d]').forEach(el=>el.onclick=()=>{ f.dyed = f.dyed===el.dataset.d?'':el.dataset.d; saveDraft(); step5(bd); });
+  bd.querySelectorAll('[data-v]').forEach(el=>el.onclick=()=>{ f.develop = f.develop===el.dataset.v?'':el.dataset.v; saveDraft(); step5(bd); });
+  bd.querySelectorAll('[data-y]').forEach(el=>el.onclick=()=>{
+    const y = el.dataset.y, i = f.yarns.indexOf(y);
+    if(i>=0) f.yarns.splice(i,1); else f.yarns.push(y);
+    saveDraft(); step5(bd);
+  });
+  document.getElementById('yadd').onclick = () => {
+    const m = document.createElement('div');
+    m.className='mask';
+    m.innerHTML = '<div class="dlg"><p>어떤 원사입니까?</p>'+
+      '<div class="fld"><input id="ny" autocomplete="off"></div>'+
+      '<div class="two"><div class="sel" data-no>그만두기</div><div class="sel on" data-ok>넣기</div></div></div>';
+    document.body.appendChild(m);
+    m.querySelector('[data-no]').onclick=()=>m.remove();
+    m.querySelector('[data-ok]').onclick=()=>{
+      const v = m.querySelector('#ny').value.trim();
+      if(!v){ toast('원사 이름을 적어 주십시오'); return; }
+      m.remove();
+      if(S.yarns.indexOf(v)<0){ S.yarns.push(v); saveTypes(); }
+      if(f.yarns.indexOf(v)<0) f.yarns.push(v);
+      saveDraft(); step5(bd);
+    };
+  };
+}
+
+/* 6. 최소 작업가능 수량 */
+function step6(bd){
+  const f = S.f;
+  const kg = f.moqSpun ? Math.round(num(f.moqSpun)*181.44) : 0;
+  const skg = f.smallMoq ? Math.round(num(f.smallMoq)*181.44) : 0;
+  bd.innerHTML =
+    '<div class="fld"><label class="lab">방적사</label>'+
+      '<div class="row" style="align-items:center">'+
+        '<div><input id="e1" type="tel" value="'+esc(f.moqSpun)+'" style="text-align:center" autocomplete="off"></div>'+
+        '<div style="flex:0 0 auto;font-size:16px">고리</div>'+
+      '</div>'+
+      '<p class="hint" style="color:var(--navy)" id="e1h">'+(kg? comma(kg)+'kg':'')+'</p></div>'+
+    '<div class="fld"><label class="lab">포리에스터</label>'+
+      '<div class="row" style="align-items:center">'+
+        '<div><input id="e2" type="tel" value="'+esc(comma(f.moqPoly))+'" style="text-align:center" autocomplete="off"></div>'+
+        '<div style="flex:0 0 auto;font-size:16px">kg</div>'+
+      '</div></div>'+
+    '<div class="card">'+
+      '<div class="two" style="margin-bottom:'+(f.smallOk?'14px':'0')+'">'+
+        '<div class="sel '+(f.smallOk?'on':'')+'" data-s="1">소량도 받습니다</div>'+
+        '<div class="sel '+(!f.smallOk?'on':'')+'" data-s="0">안 받습니다</div>'+
+      '</div>'+
+      (f.smallOk?
+        '<div class="row" style="align-items:center">'+
+          '<div><input id="e3" type="tel" value="'+esc(f.smallMoq)+'" style="text-align:center" autocomplete="off"></div>'+
+          '<div style="flex:0 0 auto;font-size:16px">고리부터</div>'+
+        '</div>'+
+        '<p class="hint" style="color:var(--navy)">'+(skg? comma(skg)+'kg':'')+'</p>'
+      :'')+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="two">'+
+        '<div class="sel '+(f.sampleOk?'on':'')+'" data-p="1">샘플도 받습니다</div>'+
+        '<div class="sel '+(!f.sampleOk?'on':'')+'" data-p="0">안 받습니다</div>'+
+      '</div>'+
+    '</div>';
+  bind('e1', v=>{ f.moqSpun=v; document.getElementById('e1h').textContent = v? comma(Math.round(num(v)*181.44))+'kg':''; });
+  const e2 = document.getElementById('e2');
+  if(e2) e2.oninput = e => { f.moqPoly = num(e.target.value); e.target.value = comma(f.moqPoly); saveDraft(); };
+  const e3 = document.getElementById('e3');
+  if(e3) e3.oninput = e => { f.smallMoq = e.target.value; saveDraft(); };
+  bd.querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>{ f.smallOk = el.dataset.s==='1'; saveDraft(); step6(bd); });
+  bd.querySelectorAll('[data-p]').forEach(el=>el.onclick=()=>{ f.sampleOk = el.dataset.p==='1'; saveDraft(); step6(bd); });
+}
+
+/* 7. 사업자등록번호 */
+function step7(bd){
+  const f = S.f;
+  bd.innerHTML =
+    '<div class="fld"><label class="lab">사업자등록번호</label>'+
+      '<input id="g1" type="tel" value="'+esc(f.bizNo)+'" placeholder="123-45-67890" style="text-align:center;font-size:19px" autocomplete="off"></div>'+
+    '<p class="hint" style="margin-bottom:14px">등록증 사진을 찍어 두시면 나중에 확인하기 좋습니다. 안 찍으셔도 됩니다</p>'+
+    '<div class="ph1" id="g2">'+(f.bizPhoto?'<img src="'+esc(f.bizPhoto)+'">':'등록증 찍기')+'</div>'+
+    (f.bizPhoto?'<button class="btn" id="g3" style="width:100%;margin-top:10px">사진 지우기</button>':'')+
+    '<div class="fld" style="margin-top:24px"><label class="lab">공장 사진 (큰 것 1장)</label>'+
+      '<div class="ph1" id="p0">'+(f.photoMain?'<img src="'+esc(f.photoMain)+'">':'사진 넣기')+'</div></div>'+
+    '<div class="fld"><label class="lab">작은 사진 4장</label><div class="ph4">'+
+      f.photoSubs.map((s,i)=>'<div data-p="'+i+'">'+(s?'<img src="'+esc(s)+'">':'＋')+'</div>').join('')+
+    '</div><p class="hint">안 넣으셔도 홈페이지는 완성됩니다</p></div>';
+  bind('g1', v=>f.bizNo=v);
+  document.getElementById('g2').onclick = () => pickPhoto(d=>{ f.bizPhoto=d; saveDraft(); step7(bd); });
+  const g3 = document.getElementById('g3');
+  if(g3) g3.onclick = () => ask('등록증 사진을 지울까요?','지웁니다',()=>{ f.bizPhoto=''; saveDraft(); step7(bd); });
+  document.getElementById('p0').onclick = () => {
+    if(f.photoMain){
+      ask('이 사진을 바꾸거나 지울까요?','바꿉니다',()=>pickPhoto(d=>{ f.photoMain=d; saveDraft(); step7(bd); }));
+      return;
+    }
+    pickPhoto(d=>{ f.photoMain=d; saveDraft(); step7(bd); });
+  };
+  bd.querySelectorAll('[data-p]').forEach(el=>el.onclick=()=>{
+    const i = num(el.dataset.p);
+    pickPhoto(d=>{ f.photoSubs[i]=d; saveDraft(); step7(bd); });
+  });
+}
+
+/* 8. 확인하고 서명 */
+function step8(bd){
+  const f = S.f;
+  const eq = [];
+  f.machines.forEach(m => m.inches.forEach(i => {
+    eq.push(esc(m.type)+' '+esc(i.inch)+'인치 '+esc(i.feeder)+'피더 · '+(i.span==='Y'?'스판':'논스판')+' '+esc(i.count)+'대');
+    const g = i.gamas.filter(x=>x.chim).map(x=>comma(x.chim)+'침 '+(x.gauge?x.gauge+'G ':'')+(x.beol||'?')+'벌');
+    if(g.length) eq.push('<span style="color:var(--sub);padding-left:12px;font-size:14px">'+g.join(' · ')+'</span>');
+  }));
+  const can = [];
+  if(f.dyed==='Y') can.push('선염사 작업');
+  if(f.develop==='Y') can.push('조직 개발');
+  if(f.smallOk) can.push('소량 가능');
+  if(f.sampleOk) can.push('샘플 가능');
+  if(f.owned==='자가') can.push('자가 공장');
+
+  bd.innerHTML =
+    card('공장', 1, [
+      '<b style="font-size:19px">'+esc(f.name)+'</b>',
+      esc(f.ceo)+' 사장님', esc(f.phone), esc(f.addr)+' '+esc(f.addrDetail)
+    ])+
+    card('기계', 4, eq)+
+    card('공장 이야기', 3, [
+      f.openYear ? esc(f.openYear)+'년부터 · '+yearsFrom(f.openYear) : '',
+      f.staff ? '직원 '+staffRange(f.staff) : '',
+      can.join(' · '),
+      f.yarns.length ? '취급 원사 '+f.yarns.map(esc).join(' · ') : '',
+      f.moqSpun ? '방적사 '+esc(f.moqSpun)+'고리' : '',
+      f.moqPoly ? '포리에스터 '+comma(f.moqPoly)+'kg' : ''
+    ])+
+    card('사업자등록번호', 7, [ esc(f.bizNo||'적지 않음') ])+
+    '<div class="agree">'+
+      '<p style="font-weight:600;font-size:17px;margin-bottom:12px">동의를 받습니다</p>'+
+      '<p>위 내용으로 홈페이지를 만들어 인터넷에 올리는 것에 동의하십니다.<br>'+
+      '지금은 무료입니다. 도움이 되신다고 판단되실 때 유료(월 1만원, 부가세 별도)로 바뀔 수 있습니다. 그때 다시 안내 드리겠습니다.<br>'+
+      '언제든 그만두실 수 있습니다.</p>'+
+      '<canvas id="sig"></canvas>'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">'+
+        '<span style="font-size:15px;color:var(--navy-d)">'+esc(f.ceo||'')+'</span>'+
+        '<span style="font-size:15px;color:var(--navy-d)">'+todayKor()+'</span>'+
+      '</div>'+
+      '<button class="btn" id="sclr" style="width:100%;margin-top:12px">다시 서명</button>'+
+    '</div>';
+  bd.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>{ S.step = num(el.dataset.go); render(); });
+  initSign();
+}
+function card(title, goStep, lines){
+  const body = lines.filter(x=>x&&String(x).trim()).map(x=>'<p style="margin:0 0 4px;font-size:16px">'+x+'</p>').join('');
+  return '<div class="card">'+
+    '<div style="display:flex;justify-content:space-between;margin-bottom:10px">'+
+      '<span class="mini">'+esc(title)+'</span>'+
+      '<button class="mini" style="color:var(--navy)" data-go="'+goStep+'">고치기</button>'+
+    '</div>'+ body + '</div>';
+}
+function initSign(){
+  const cv = document.getElementById('sig');
+  if(!cv) return;
+  const rect = cv.getBoundingClientRect();
+  cv.width = Math.round(rect.width);
+  cv.height = 150;
+  const ctx = cv.getContext('2d');
+  ctx.lineWidth = 2.6; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#1A1A1A';
+  if(S.f.sign){
+    const img = new Image();
+    img.onload = ()=>ctx.drawImage(img,0,0,cv.width,cv.height);
+    img.src = S.f.sign;
+  }
+  let drawing = false;
+  const pos = e => {
+    const r = cv.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX - r.left, y: t.clientY - r.top };
+  };
+  const start = e => { e.preventDefault(); drawing=true; const p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); };
+  const move  = e => { if(!drawing) return; e.preventDefault(); const p=pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); };
+  const end   = () => {
+    if(!drawing) return;
+    drawing=false;
+    S.f.sign = cv.toDataURL('image/png');
+    S.f.signName = S.f.ceo; S.f.signDate = todayYMD();
+    saveDraft();
+  };
+  cv.addEventListener('mousedown',start); cv.addEventListener('mousemove',move);
+  window.addEventListener('mouseup',end);
+  cv.addEventListener('touchstart',start,{passive:false});
+  cv.addEventListener('touchmove',move,{passive:false});
+  cv.addEventListener('touchend',end);
+  document.getElementById('sclr').onclick = () => {
+    ctx.clearRect(0,0,cv.width,cv.height);
+    S.f.sign=''; saveDraft();
+  };
+}
+
+/* 저장 */
+async function finish(){
+  if(S.busy) return;
+  S.busy = true;
+  toast('저장하는 중입니다');
+  const f = S.f;
+  f.slug = f.slug || slugify(f.name);
+  f.lastCheck = todayYMD();
+  try{
+    if(S.online){
+      await uploadAll(f);
+      await putFactory(f);
+      await loadList();
+    } else {
+      pushQueue(f);
+      toast('휴대폰에 담아 두었습니다. 인터넷이 되면 저절로 올라갑니다');
+    }
+    clearDraft();
+    S.step = 9;
+    S.view = 'edit';
+    render();
+  }catch(e){
+    pushQueue(f);
+    toast('지금 올리지 못했습니다. 휴대폰에 담아 두었습니다');
+    S.step = 9; render();
+  }finally{
+    S.busy = false;
+  }
+}
+
+/* 9. 완성 */
+function step9(bd){
+  const f = S.f;
+  const c = COLORS[f.color] || COLORS[0];
+  bd.parentElement.querySelector('.hd').style.display='none';
+  bd.innerHTML =
+    '<div class="done-h" style="background:'+c.bg+';margin:-18px -18px 18px">'+
+      '<p style="font-size:14px;color:'+c.s+'">9 / 9</p>'+
+      '<p style="font-size:24px;font-weight:600;margin:6px 0 5px">다 되었습니다</p>'+
+      '<p style="font-size:15px;color:'+c.s+'">'+esc(f.name)+' 홈페이지가 생겼습니다</p>'+
+    '</div>'+
+    '<div class="card"><p class="mini" style="margin:0 0 7px">인터넷 주소</p>'+
+      '<p style="margin:0 0 10px;font-size:17px;color:'+c.bg+'">knitnote.kr/'+esc(f.slug)+'</p>'+
+      '<p class="mini" style="margin:0">명함에 찍으셔도 됩니다</p></div>'+
+    '<div class="card"><p class="mini" style="margin:0 0 10px">홈페이지 색</p>'+
+      '<div class="colors">'+COLORS.map((x,i)=>'<i data-c="'+i+'" class="'+(i===f.color?'on':'')+'" style="background:'+x.bg+'"></i>').join('')+'</div></div>'+
+    '<button class="big" id="sendcard" style="background:'+c.bg+'">명함 보내기</button>'+
+    '<button class="btn" id="viewhp" style="width:100%;margin-top:10px">홈페이지 보기</button>'+
+    '<div class="card" style="background:'+c.l+';border-color:'+c.bg+';margin-top:18px">'+
+      '<p style="margin:0 0 8px;font-size:16px;font-weight:600;color:'+c.d+'">가까운 공장 소개해 주십시오</p>'+
+      '<p style="margin:0 0 12px;font-size:14px;color:'+c.d+'">알려 주시면 찾아뵙고 똑같이 만들어 드리겠습니다</p>'+
+      '<input id="ref" placeholder="공장 이름과 전화번호" autocomplete="off"></div>'+
+    '<button class="btn" id="tolist" style="width:100%;margin-top:18px">공장 목록으로</button>'+
+    '<div id="hpbox" style="margin-top:20px"></div>';
+
+  bd.querySelectorAll('[data-c]').forEach(el=>el.onclick=async ()=>{
+    f.color = num(el.dataset.c);
+    try{ await putFactory(f, true); }catch(e){}
+    step9(bd);
+  });
+  document.getElementById('sendcard').onclick = () => sendCard(f);
+  document.getElementById('viewhp').onclick = () => {
+    const box = document.getElementById('hpbox');
+    box.innerHTML = box.innerHTML ? '' : homepageHTML(f);
+  };
+  document.getElementById('ref').onchange = async e => {
+    const v = e.target.value.trim();
+    if(!v) return;
+    try{
+      await setDoc(doc(db,'referrals','r'+Date.now()), {from:f.name, text:v, ymd:todayYMD()});
+      toast('적어 두었습니다');
+    }catch(err){ toast('적어 두지 못했습니다'); }
+  };
+  document.getElementById('tolist').onclick = async () => {
+    bd.parentElement.querySelector('.hd').style.display='';
+    await loadList();
+    S.view='list'; render();
+  };
+}
+function cardText(f){
+  const bits = [];
+  if(f.dyed==='Y') bits.push('선염사 작업');
+  if(f.develop==='Y') bits.push('조직 개발');
+  if(f.smallOk) bits.push('소량');
+  if(f.sampleOk) bits.push('샘플');
+  return f.name+'\n'+
+    (f.region? f.region+' · ':'') + (f.openYear? yearsFrom(f.openYear):'') + '\n'+
+    (f.ceo? '대표 '+f.ceo+'\n':'')+
+    f.phone+'\n'+
+    (bits.length? bits.join(' · ')+'\n':'')+
+    'knitnote.kr/'+f.slug;
+}
+async function sendCard(f){
+  const text = cardText(f);
+  if(navigator.share){
+    try{ await navigator.share({ title:f.name, text: text }); return; }catch(e){ return; }
+  }
+  try{
+    await navigator.clipboard.writeText(text);
+    toast('명함을 복사했습니다. 카카오톡에 붙여 넣으십시오');
+  }catch(e){ toast('명함 보내기가 이 기기에서는 안 됩니다'); }
+}
+
+/* 홈페이지 미리보기 */
+function homepageHTML(f){
+  const c = COLORS[f.color] || COLORS[0];
+  const tags = [];
+  if(f.smallOk) tags.push(['소량 가능',1]);
+  if(f.sampleOk) tags.push(['샘플 가능',1]);
+  if(f.machines.some(m=>m.inches.some(i=>i.span==='Y'))) tags.push(['스판',0]);
+  if(f.dyed==='Y') tags.push(['선염사 작업',0]);
+  if(f.develop==='Y') tags.push(['조직 개발',0]);
+  if(f.owned==='자가') tags.push(['자가 공장',0]);
+
+  let gamaCount = 0, mcCount = 0;
+  f.machines.forEach(m=>m.inches.forEach(i=>{
+    mcCount += num(i.count);
+    i.gamas.forEach(g=>gamaCount += num(g.beol));
+  }));
+
+  const eqHtml = f.machines.map(m => m.inches.filter(i=>i.inch).map(i =>
+    '<div class="eq"><b>'+esc(m.type)+' '+esc(i.inch)+'인치</b>'+
+    '<p class="d">'+esc(i.feeder)+'피더 · '+(i.span==='Y'?'스판':'논스판')+' '+esc(i.count)+'대</p>'+
+    (i.gamas.filter(g=>g.chim).length ?
+      '<div class="g">'+i.gamas.filter(g=>g.chim).map(g=>
+        '<div><span>'+comma(g.chim)+'침 · '+esc(g.gauge)+'G</span><span>'+esc(g.beol)+'벌</span></div>').join('')+'</div>' : '')+
+    '</div>').join('')).join('');
+
+  const kv = [];
+  if(f.moqSpun) kv.push(['방적사', f.moqSpun+'고리 · '+comma(Math.round(num(f.moqSpun)*181.44))+'kg']);
+  if(f.moqPoly) kv.push(['포리에스터', comma(f.moqPoly)+'kg']);
+  if(f.smallOk && f.smallMoq) kv.push(['소량', f.smallMoq+'고리부터']);
+  if(f.yarns.length) kv.push(['취급 원사', f.yarns.join(' · ')]);
+
+  return '<div class="hp">'+
+    (f.photoMain? '<div style="height:180px;background:#ddd;overflow:hidden"><img src="'+esc(f.photoMain)+'" style="width:100%;height:100%;object-fit:cover"></div>':'')+
+    '<div class="hp-t" style="background:'+c.bg+';color:#fff">'+
+      '<p class="r">'+esc(f.region||'')+'</p>'+
+      '<p class="n">'+esc(f.name)+'</p>'+
+      '<p class="c">대표 '+esc(f.ceo)+'</p>'+
+      '<div class="hp-st">'+
+        (f.openYear?'<div><p>'+yearsFrom(f.openYear).replace('년째','')+'<span style="font-size:13px">년째</span></p><p>'+esc(f.openYear)+'년부터</p></div>':'')+
+        '<div><p>'+mcCount+'<span style="font-size:13px">대</span></p><p>보유 기계</p></div>'+
+        '<div><p>'+gamaCount+'<span style="font-size:13px">벌</span></p><p>보유 가마</p></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="hp-b">'+
+      '<div class="chips" style="margin-bottom:22px">'+
+        tags.map(t=>'<span class="chip'+(t[1]?' on':'')+'" style="'+(t[1]?'background:'+c.bg+';border-color:'+c.bg:'background:'+c.l+';border-color:'+c.l+';color:'+c.d)+'">'+esc(t[0])+'</span>').join('')+
+      '</div>'+
+      '<p class="hp-s" style="color:'+c.bg+'">보유 설비</p>'+ eqHtml +
+      (kv.length? '<p class="hp-s" style="color:'+c.bg+';margin-top:22px">최소 작업가능 수량</p>'+
+        '<div class="kv">'+kv.map(x=>'<div><span>'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>').join('')+'</div>' : '')+
+      (f.photoSubs.some(x=>x)? '<div class="ph4" style="margin-top:22px">'+
+        f.photoSubs.map(s=>s?'<div><img src="'+esc(s)+'"></div>':'').join('')+'</div>':'')+
+      '<div style="background:'+c.bg+';border-radius:10px;padding:18px;margin-top:22px;color:#fff">'+
+        '<p style="margin:0 0 4px;font-size:12px;color:'+c.s+'">전화 문의</p>'+
+        '<p style="margin:0 0 14px;font-size:24px;font-weight:600">'+esc(f.phone)+'</p>'+
+        '<p style="margin:0;font-size:14px;color:'+c.s+'">'+esc(f.addr)+' '+esc(f.addrDetail)+'</p>'+
+      '</div>'+
+      '<p class="mini" style="margin:16px 0 0">최종 확인일 '+esc(f.lastCheck)+'</p>'+
+      '<p class="mini" style="margin:4px 0 0">공장노트 knitnote.kr</p>'+
+    '</div>'+
+  '</div>';
+}
+function viewDone(){ viewList(); }
+
+/* ───────────── 진단 ───────────── */
+window.__gjDiag = function(){
+  return {
+    version: VERSION,
+    view: S.view, step: S.step,
+    user: S.user ? S.user.email : null,
+    online: S.online,
+    listCount: S.list.length,
+    types: S.types,
+    draft: !!loadDraft(),
+    queue: (function(){ try{ return JSON.parse(localStorage.getItem(QUEUE)||'[]').length; }catch(e){ return -1; } })(),
+    factory: S.f
+  };
+};
+
+/* ───────────── 시작 ───────────── */
+window.addEventListener('online',  ()=>{ S.online=true;  flushQueue(); if(S.view==='list') viewList(); });
+window.addEventListener('offline', ()=>{ S.online=false; if(S.view==='list') viewList(); });
+if(window.innerWidth > 700) document.body.classList.add('pc');
+
+onAuthStateChanged(auth, async user => {
+  S.user = user;
+  if(!user){ S.view='login'; render(); return; }
+  await loadTypes();
+  await loadList();
+  await flushQueue();
+  S.view='list';
+  render();
+});
+
+const VERSION = '1.0.0';
+</script>
+</body>
+</html>
