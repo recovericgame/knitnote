@@ -20,7 +20,7 @@ input,select,button,textarea{font-family:inherit;font-size:16px;color:#1A1A1A}
 input,select{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:13px 10px;width:100%}
 input:focus,select:focus{outline:none;border-color:var(--navy)}
 button{cursor:pointer;border:none;background:none;padding:0}
-.wrap{max-width:520px;margin:0 auto;height:100dvh;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.wrap{max-width:520px;margin:26px auto 0;height:calc(100dvh - 26px);background:#fff;display:flex;flex-direction:column;overflow:hidden}
 .pc .wrap{max-width:900px}
 
 /* 공통 */
@@ -35,8 +35,7 @@ button{cursor:pointer;border:none;background:none;padding:0}
 .fld{margin-bottom:16px}
 .hint{font-size:14px;color:var(--sub);margin:7px 0 0}
 .foot{display:flex;gap:10px;padding:14px 18px 22px;background:#F7F8F9;border-top:1px solid var(--line);flex:0 0 auto}
-.mc-h{position:sticky;top:-18px;z-index:6}
-.gm-t{position:sticky;top:36px;z-index:5}
+.mc-h{position:sticky;top:0;z-index:6}
 .stripe{display:flex;width:100%;height:100%;position:absolute;inset:0}
 .stripe i{flex:1;height:100%}
 .btn{flex:1;text-align:center;padding:17px;border-radius:12px;font-size:17px;background:#fff;border:1px solid var(--line2)}
@@ -108,6 +107,7 @@ button{cursor:pointer;border:none;background:none;padding:0}
 .dlg p{margin:0 0 20px;font-size:17px;line-height:1.6}
 .off{background:#7A3323;color:#fff;text-align:center;padding:9px;font-size:14px}
 .hidden{display:none!important}
+.vbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:#7A3323;color:#fff;text-align:center;padding:5px;font-size:14px;letter-spacing:1px}
 
 /* 홈페이지 미리보기 */
 .hp{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
@@ -461,6 +461,14 @@ async function uploadPhoto(dataUrl, path){
 /* ───────────── 화면 ───────────── */
 const app = document.getElementById('app');
 
+/* 개발 중에는 맨 위에 판 번호를 늘 보이게 둔다 */
+function showVersionBar(){
+  const b = document.createElement('div');
+  b.className = 'vbar';
+  b.textContent = '공장노트 ' + VERSION;
+  document.body.insertBefore(b, document.body.firstChild);
+}
+
 function render(){
   if(S.view==='login') return viewLogin();
   if(S.view==='list')  return viewList();
@@ -477,6 +485,7 @@ function viewLogin(){
      '<div class="fld"><label class="lab">비밀번호</label><input id="lp" type="password" autocomplete="off"></div>'+
      '<button class="big" id="lb">들어가기</button>'+
      '<p class="hint" id="lm"></p>'+
+     '<p class="mini" style="text-align:center;margin-top:26px">공장노트 '+VERSION+'</p>'+
    '</div>';
   document.getElementById('lb').onclick = async () => {
     const e = document.getElementById('le').value.trim();
@@ -504,7 +513,7 @@ function viewList(){
    (S.online ? '' : '<div class="off">지금 인터넷이 안 됩니다. 적으신 것은 휴대폰에 남습니다</div>')+
    '<div class="hd">'+
      '<div style="display:flex;justify-content:space-between;align-items:center">'+
-       '<p class="h1">공장노트</p>'+
+       '<div><p class="h1">공장노트</p><p class="mini" style="margin:2px 0 0">'+VERSION+'</p></div>'+
        '<button id="out" style="font-size:15px;color:var(--sub)">나가기</button>'+
      '</div>'+
    '</div>'+
@@ -763,7 +772,7 @@ function step4(bd){
               '<div class="sel '+(iv.span==='N'?'on':'')+'" data-sp="'+mi+'.'+ii+'.N">안 됩니다</div>'+
             '</div>'+
           '</div>'+
-          '<div class="gm-w"><p>'+esc(m.type||'기계')+(iv.inch?' '+esc(iv.inch)+'인치':'')+' 에 쓰는 가마</p>';
+          '<div class="gm-w"><p>'+esc(m.type||'기계')+(iv.inch?' '+esc(iv.inch)+'인치':'')+'에 쓰는 가마</p>';
           iv.gamas.forEach((g, gi) => {
             h += '<div class="gm">'+
               '<div class="gm-t">'+
@@ -1289,7 +1298,7 @@ function openHomepage(f){
   m.className = 'mask';
   m.style.padding = '0';
   m.style.alignItems = 'stretch';
-  m.innerHTML = '<div style="background:#fff;width:100%;max-width:520px;margin:0 auto;height:100dvh;display:flex;flex-direction:column">'+
+  m.innerHTML = '<div style="background:#fff;width:100%;max-width:520px;margin:26px auto 0;height:calc(100dvh - 26px);display:flex;flex-direction:column">'+
     '<div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);flex:0 0 auto">'+
       '<b style="font-size:17px">'+esc(f.name)+' 홈페이지</b>'+
       '<button data-x style="font-size:16px;color:var(--sub)">닫기</button></div>'+
@@ -1394,8 +1403,10 @@ function homepageHTML(f){
   }));
 
   const eqHtml = f.machines.map(m => m.inches.filter(i=>i.inch).map(i =>
-    '<div class="eq"><b>'+esc(m.type)+' '+esc(i.inch)+'인치</b>'+
-    '<p class="d">'+esc(i.feeder)+'피더 · '+(i.span==='Y'?'스판':'논스판')+' '+esc(i.count)+'대</p>'+
+    '<div class="eq"><b>'+esc(m.type)+' '+esc(i.inch)+'인치'+
+      (i.span==='Y' ? '<span style="font-size:13px;font-weight:500;padding:3px 10px;border-radius:20px;background:'+c.bg+';color:#fff;margin-left:8px;vertical-align:middle">스판</span>' : '')+
+    '</b>'+
+    '<p class="d">'+esc(i.feeder)+'피더 · '+esc(i.count)+'대</p>'+
     (i.gamas.filter(g=>g.chim).length ?
       '<div class="g">'+i.gamas.filter(g=>g.chim).map(g=>
         '<div><span>'+comma(g.chim)+'침 · '+esc(g.gauge)+'G</span><span>'+esc(g.beol)+'대</span></div>').join('')+'</div>' : '')+
@@ -1510,7 +1521,8 @@ onAuthStateChanged(auth, async user => {
   }
 });
 
-const VERSION = '1.0.2';
+const VERSION = 'v1.0.6';
+showVersionBar();
 </script>
 </body>
 </html>
